@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time DDoS Detection & Mitigation System | College Mini Project</title>
+    <meta name="description" content="College mini-project demonstration for Real-Time DDoS Attack Detection and Mitigation System using Network Traffic Analysis.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="brand">
+                <i class="fa-solid fa-shield-halved brand-icon"></i>
+                <div class="brand-text">
+                    <span class="brand-title">DDoS ProtectGuard</span>
+                    <span class="brand-subtitle">Network Security System</span>
+                </div>
+            </div>
+
+            <nav class="nav-links">
+                <a href="#dashboard" class="nav-link active"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+                <a href="#live-traffic" class="nav-link"><i class="fa-solid fa-network-wired"></i> Live Traffic</a>
+                <a href="#detection" class="nav-link"><i class="fa-solid fa-radar"></i> DDoS Detection</a>
+                <a href="#mitigation" class="nav-link"><i class="fa-solid fa-lock"></i> Mitigation</a>
+                <a href="#alerts" class="nav-link"><i class="fa-solid fa-bell"></i> Alerts</a>
+                <a href="#workflow" class="nav-link"><i class="fa-solid fa-diagram-project"></i> Workflow</a>
+                <a href="#modules" class="nav-link"><i class="fa-solid fa-cubes"></i> Modules</a>
+                <a href="#tech-stack" class="nav-link"><i class="fa-solid fa-code"></i> Technologies</a>
+            </nav>
+
+            <button class="viva-btn" onclick="openVivaModal()">
+                <i class="fa-solid fa-graduation-cap"></i> Viva Guide
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content">
+
+        <!-- Top Banner / Control Panel -->
+        <section class="demo-controls-banner">
+            <div class="banner-info">
+                <h2>Real-Time DDoS Attack Detection and Mitigation System</h2>
+                <p>College Mini Project Demonstration | 3rd Year Computer Science & Engineering</p>
+            </div>
+            
+            <div class="demo-actions">
+                <button id="btnStartMonitoring" class="btn btn-primary" onclick="toggleMonitoring()">
+                    <i class="fa-solid fa-play"></i> <span id="monitorBtnText">Start Monitoring</span>
+                </button>
+                <button id="btnSimulateNormal" class="btn btn-success" onclick="simulateNormalTraffic()">
+                    <i class="fa-solid fa-circle-check"></i> Simulate Normal Traffic
+                </button>
+                <button id="btnSimulateDDoS" class="btn btn-danger" onclick="simulateDDoSAttack()">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Simulate DDoS Attack
+                </button>
+            </div>
+        </section>
+
+        <!-- System Notification Toast Container -->
+        <div id="toastContainer" class="toast-container"></div>
+
+        <!-- 1. Home / Dashboard Section -->
+        <section id="dashboard" class="section-container">
+            <div class="section-header">
+                <h3><i class="fa-solid fa-gauge-high"></i> System Dashboard</h3>
+                <div class="status-indicator-wrap">
+                    <span>System Status:</span>
+                    <span id="systemStatusBadge" class="status-badge status-normal">
+                        <span class="pulse-dot"></span> <span id="systemStatusText">NORMAL TRAFFIC</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="dashboard-cards">
+                <!-- Card 1: Total Packets -->
+                <div class="card metric-card">
+                    <div class="card-icon cyan"><i class="fa-solid fa-layer-group"></i></div>
+                    <div class="card-data">
+                        <span class="card-title">Total Packets</span>
+                        <h2 id="metricTotalPackets" class="card-value">12,450</h2>
+                        <span class="card-subtext"><i class="fa-solid fa-arrow-trend-up"></i> Live analysis active</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Normal Traffic -->
+                <div class="card metric-card">
+                    <div class="card-icon green"><i class="fa-solid fa-shield-cat"></i></div>
+                    <div class="card-data">
+                        <span class="card-title">Normal Traffic</span>
+                        <h2 id="metricNormalTraffic" class="card-value">98.4%</h2>
+                        <span class="card-subtext">Legitimate user requests</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Suspicious Traffic -->
+                <div class="card metric-card">
+                    <div class="card-icon orange"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div class="card-data">
+                        <span class="card-title">Suspicious Traffic</span>
+                        <h2 id="metricSuspiciousTraffic" class="card-value">1.6%</h2>
+                        <span class="card-subtext">Anomalous packet rates</span>
+                    </div>
+                </div>
+
+                <!-- Card 4: Blocked IPs -->
+                <div class="card metric-card">
+                    <div class="card-icon red"><i class="fa-solid fa-user-slash"></i></div>
+                    <div class="card-data">
+                        <span class="card-title">Blocked IPs</span>
+                        <h2 id="metricBlockedIPs" class="card-value">3</h2>
+                        <span class="card-subtext">Mitigated attack sources</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grid Layout for Live Traffic & Detection -->
+        <div class="grid-2-col">
+
+            <!-- 2. Live Traffic Section -->
+            <section id="live-traffic" class="section-container card">
+                <div class="section-header">
+                    <h3><i class="fa-solid fa-network-wired"></i> Live Network Traffic Stream</h3>
+                    <span class="live-tag"><i class="fa-solid fa-circle blink"></i> REAL-TIME</span>
+                </div>
+                <p class="section-desc">Simulated packet sniffing showing source IP, protocol, packet rate, and real-time classification status.</p>
+
+                <div class="table-responsive">
+                    <table class="traffic-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Source IP</th>
+                                <th>Destination IP</th>
+                                <th>Protocol</th>
+                                <th>Size</th>
+                                <th>Rate (pkt/s)</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="trafficTableBody">
+                            <!-- Table Rows dynamically generated -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 3. DDoS Detection Section -->
+            <section id="detection" class="section-container card">
+                <div class="section-header">
+                    <h3><i class="fa-solid fa-radar"></i> DDoS Detection & Analysis</h3>
+                </div>
+                
+                <!-- Status Breakdown Badges -->
+                <div class="detection-badges">
+                    <div id="badgeNormal" class="det-badge det-normal active">
+                        <i class="fa-solid fa-circle-check"></i> Normal Traffic
+                    </div>
+                    <div id="badgeSuspicious" class="det-badge det-suspicious">
+                        <i class="fa-solid fa-circle-exclamation"></i> Suspicious Traffic
+                    </div>
+                    <div id="badgeAttack" class="det-badge det-attack">
+                        <i class="fa-solid fa-ban"></i> DDoS Attack Detected
+                    </div>
+                </div>
+
+                <!-- Traffic Graph Canvas -->
+                <div class="chart-container">
+                    <canvas id="trafficChart"></canvas>
+                </div>
+            </section>
+        </div>
+
+        <!-- Grid Layout for Mitigation & Alerts -->
+        <div class="grid-2-col">
+            
+            <!-- 4. Mitigation Section -->
+            <section id="mitigation" class="section-container card">
+                <div class="section-header">
+                    <h3><i class="fa-solid fa-hand-holding-hand"></i> Attack Mitigation Controls</h3>
+                </div>
+                <p class="section-desc">Execute manual or automated counter-measures to neutralize DDoS flood vectors.</p>
+
+                <div class="mitigation-actions">
+                    <div class="input-group">
+                        <input type="text" id="targetIpInput" placeholder="Enter IP Address (e.g., 45.33.32.156)" value="45.33.32.156">
+                    </div>
+                    <div class="btn-grid">
+                        <button class="btn btn-action btn-danger" onclick="executeMitigation('block')">
+                            <i class="fa-solid fa-ban"></i> Block IP
+                        </button>
+                        <button class="btn btn-action btn-warning" onclick="executeMitigation('ratelimit')">
+                            <i class="fa-solid fa-gauge-simple-high"></i> Rate Limit
+                        </button>
+                        <button class="btn btn-action btn-info" onclick="executeMitigation('filter')">
+                            <i class="fa-solid fa-filter"></i> Filter Traffic
+                        </button>
+                        <button class="btn btn-action btn-success" onclick="executeMitigation('unblock')">
+                            <i class="fa-solid fa-key"></i> Unblock IP
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Active Blocked List -->
+                <div class="blocked-list-container">
+                    <h4><i class="fa-solid fa-shield-virus"></i> Active Firewall Blocklist</h4>
+                    <ul id="blockedIpList" class="blocked-ip-list">
+                        <li><span>198.51.100.42</span> <span class="badge-red">SYN Flood</span> <button class="btn-sm" onclick="removeBlockedIp(this, '198.51.100.42')">Unblock</button></li>
+                        <li><span>203.0.113.19</span> <span class="badge-red">UDP Flood</span> <button class="btn-sm" onclick="removeBlockedIp(this, '203.0.113.19')">Unblock</button></li>
+                        <li><span>192.0.2.88</span> <span class="badge-red">HTTP Flood</span> <button class="btn-sm" onclick="removeBlockedIp(this, '192.0.2.88')">Unblock</button></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 5. Alerts Log Section -->
+            <section id="alerts" class="section-container card">
+                <div class="section-header">
+                    <h3><i class="fa-solid fa-bell"></i> Security Alerts & Logs</h3>
+                    <button class="btn-sm btn-outline" onclick="clearAlerts()"><i class="fa-solid fa-trash-can"></i> Clear Log</button>
+                </div>
+
+                <div id="alertsLog" class="alerts-log">
+                    <!-- Sample Alerts -->
+                    <div class="alert-item alert-green">
+                        <div class="alert-icon"><i class="fa-solid fa-circle-info"></i></div>
+                        <div class="alert-content">
+                            <div class="alert-title">System Initialized</div>
+                            <div class="alert-time">Today, 10:00 AM</div>
+                            <div class="alert-desc">Packet sniffer listening on interface eth0. Threshold set to 300 pkts/sec.</div>
+                        </div>
+                    </div>
+                    <div class="alert-item alert-orange">
+                        <div class="alert-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <div class="alert-content">
+                            <div class="alert-title">High Packet Rate Detected</div>
+                            <div class="alert-time">Today, 10:14 AM</div>
+                            <div class="alert-desc">Suspicious IP 45.33.32.156 exceeding 250 pkts/sec threshold.</div>
+                        </div>
+                    </div>
+                    <div class="alert-item alert-red">
+                        <div class="alert-icon"><i class="fa-solid fa-skull-crossbones"></i></div>
+                        <div class="alert-content">
+                            <div class="alert-title">DDoS Attack Detected</div>
+                            <div class="alert-time">Today, 10:15 AM</div>
+                            <div class="alert-desc">SYN Flood attack identified from multiple malicious IP addresses!</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 6. System Workflow Section -->
+        <section id="workflow" class="section-container card">
+            <div class="section-header">
+                <h3><i class="fa-solid fa-diagram-project"></i> System Workflow Architecture</h3>
+            </div>
+            <p class="section-desc">End-to-end data pipeline from raw packet capture to automated mitigation enforcement.</p>
+
+            <div class="workflow-diagram">
+                <div class="flow-step">
+                    <div class="flow-icon"><i class="fa-solid fa-ethernet"></i></div>
+                    <h4>Network Traffic</h4>
+                    <p>Raw IP Packets</p>
+                </div>
+                <div class="flow-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                <div class="flow-step">
+                    <div class="flow-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                    <h4>Packet Sniffing</h4>
+                    <p>Scapy Library</p>
+                </div>
+                <div class="flow-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                <div class="flow-step">
+                    <div class="flow-icon"><i class="fa-solid fa-sliders"></i></div>
+                    <h4>Feature Extraction</h4>
+                    <p>Rate, Size, Protocol</p>
+                </div>
+                <div class="flow-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                <div class="flow-step highlight">
+                    <div class="flow-icon"><i class="fa-solid fa-brain"></i></div>
+                    <h4>DDoS Detection</h4>
+                    <p>Scikit-Learn Classifier</p>
+                </div>
+                <div class="flow-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                <div class="flow-branch">
+                    <div class="branch-item allow">
+                        <i class="fa-solid fa-circle-check"></i> Normal → Allow
+                    </div>
+                    <div class="branch-item block">
+                        <i class="fa-solid fa-shield-halved"></i> Attack → Mitigation
+                    </div>
+                </div>
+                <div class="flow-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                <div class="flow-step success">
+                    <div class="flow-icon"><i class="fa-solid fa-user-shield"></i></div>
+                    <h4>Mitigation</h4>
+                    <p>IP Blocking / Rate Limit</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Project Modules Section -->
+        <section id="modules" class="section-container">
+            <div class="section-header">
+                <h3><i class="fa-solid fa-cubes"></i> Core System Modules</h3>
+            </div>
+
+            <div class="modules-grid">
+                <div class="card module-card">
+                    <div class="module-number">01</div>
+                    <div class="module-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                    <h4>Network Packet Sniffing</h4>
+                    <p>Captures live network packets in real-time using Python's Scapy library, extracting header data (IPs, ports, payload size).</p>
+                </div>
+
+                <div class="card module-card">
+                    <div class="module-number">02</div>
+                    <div class="module-icon"><i class="fa-solid fa-gears"></i></div>
+                    <h4>Feature Extraction & Preprocessing</h4>
+                    <p>Computes statistical network metrics like Packet Arrival Rate (PAR), SYN/ACK ratio, and packet size distribution using Pandas & NumPy.</p>
+                </div>
+
+                <div class="card module-card">
+                    <div class="module-number">03</div>
+                    <div class="module-icon"><i class="fa-solid fa-shield-cat"></i></div>
+                    <h4>DDoS Detection & Classification</h4>
+                    <p>Applies Machine Learning (Random Forest / Decision Tree) to classify incoming traffic into Normal, Suspicious, or DDoS Attack.</p>
+                </div>
+
+                <div class="card module-card">
+                    <div class="module-number">04</div>
+                    <div class="module-icon"><i class="fa-solid fa-hand-fist"></i></div>
+                    <h4>Attack Mitigation Engine</h4>
+                    <p>Automatically triggers iptables/firewall rules to block offending IP addresses or rate-limit suspicious traffic flows.</p>
+                </div>
+
+                <div class="card module-card">
+                    <div class="module-number">05</div>
+                    <div class="module-icon"><i class="fa-solid fa-desktop"></i></div>
+                    <h4>Monitoring & Reporting Dashboard</h4>
+                    <p>Web-based user interface built with Flask & Chart.js for real-time traffic visualization, system metrics, and instant alert logs.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Technology Used Section -->
+        <section id="tech-stack" class="section-container card">
+            <div class="section-header">
+                <h3><i class="fa-solid fa-code"></i> Technologies & Tools Used</h3>
+            </div>
+
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-icon python"><i class="fa-brands fa-python"></i></div>
+                    <h4>Python</h4>
+                    <p>Core programming language for packet sniffing, data manipulation & ML algorithms.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon scapy"><i class="fa-solid fa-network-wired"></i></div>
+                    <h4>Scapy</h4>
+                    <p>Powerful Python library used for sniffing, dissecting, and processing network packets.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon pandas"><i class="fa-solid fa-table-cells"></i></div>
+                    <h4>Pandas</h4>
+                    <p>Used for structuring network flow features into dataframes for rapid processing.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon numpy"><i class="fa-solid fa-calculator"></i></div>
+                    <h4>NumPy</h4>
+                    <p>Performs high-speed numerical calculations on packet statistics and rate matrices.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon sklearn"><i class="fa-solid fa-brain"></i></div>
+                    <h4>Scikit-Learn</h4>
+                    <p>Machine Learning library providing classification models (Random Forest, SVM) for detection.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon flask"><i class="fa-solid fa-server"></i></div>
+                    <h4>Flask</h4>
+                    <p>Lightweight Python Web Framework serving API endpoints to the frontend dashboard.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon chartjs"><i class="fa-solid fa-chart-area"></i></div>
+                    <h4>Chart.js</h4>
+                    <p>JavaScript charting library used to display real-time live traffic rate graphs.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon sqlite"><i class="fa-solid fa-database"></i></div>
+                    <h4>SQLite</h4>
+                    <p>Lightweight relational database for storing past traffic logs and blocked IP history.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Viva Explanation Guide Section -->
+        <section class="section-container card viva-section">
+            <div class="section-header">
+                <h3><i class="fa-solid fa-graduation-cap"></i> Viva Explanation Quick Reference</h3>
+                <span class="viva-tag">College Presentation Helper</span>
+            </div>
+            <div class="viva-questions-grid">
+                <div class="viva-q-card">
+                    <strong>Q: What is a DDoS attack?</strong>
+                    <p>A Distributed Denial of Service attack attempts to overwhelm a target server or network with flood packets, making it unavailable to legitimate users.</p>
+                </div>
+                <div class="viva-q-card">
+                    <strong>Q: How does this system detect attacks?</strong>
+                    <p>By monitoring Packet Arrival Rate (PAR) and protocol anomalies. When packet rates exceed normal threshold limits, the ML classifier flags it as a DDoS attack.</p>
+                </div>
+                <div class="viva-q-card">
+                    <strong>Q: How does mitigation work?</strong>
+                    <p>When an attack is detected, the mitigation engine automatically extracts the attacker's Source IP and adds it to the firewall blocklist to drop incoming traffic.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Viva Modal Popup -->
+    <div id="vivaModal" class="modal-overlay">
+        <div class="modal-content card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-book-open"></i> Mini-Project Viva Demonstration Checklist</h3>
+                <button class="close-btn" onclick="closeVivaModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Use these points during your 3rd-year project evaluation and viva examination:</p>
+                <ol class="viva-checklist">
+                    <li><strong>Problem Statement:</strong> Traditional firewalls struggle with high-volume volumetric DDoS attacks like SYN/UDP floods.</li>
+                    <li><strong>Solution:</strong> Real-time packet analysis combining threshold checking and Machine Learning classification.</li>
+                    <li><strong>Demonstration Flow:</strong>
+                        <ul>
+                            <li>1. Click <code>Start Monitoring</code> to showcase baseline traffic.</li>
+                            <li>2. Point out the live traffic table updating dynamically.</li>
+                            <li>3. Click <code>Simulate DDoS Attack</code> to show red alert state, graph spike, and metric increments.</li>
+                            <li>4. Click <code>Block IP</code> in the mitigation panel to demonstrate automated packet dropping.</li>
+                            <li>5. Click <code>Simulate Normal Traffic</code> to showcase system recovery.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Backend Architecture:</strong> Structured to connect to a Python <code>Flask</code> REST API using <code>Scapy</code> packet capture.</li>
+                </ol>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeVivaModal()">Got it, back to Demo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <p><strong>Real-Time DDoS Attack Detection and Mitigation System</strong></p>
+            <p>Computer Science & Engineering | 3rd Year College Mini-Project</p>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
